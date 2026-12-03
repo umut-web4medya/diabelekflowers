@@ -4,6 +4,7 @@
 Tüm iç yollar göreli (ONEK) → GitHub Pages alt yolunda da çalışır. 404.html istisna (kökten /).
 """
 import hashlib, html, json, os, re, sys, urllib.parse
+from w4_imza import imza_ic as _w4_ic, imza_tam as _w4_tam  # Web4Medya imzası tek kaynak
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import data as D
 import icerik as I
@@ -148,7 +149,7 @@ def alt(on):
   <div><p class="alt-bas">Teslimat bölgeleri</p><ul>{bols}</ul></div>
  </div>
  <div class="kap alt-son"><span>© 2026 {E(S['marka'])}</span>
-  <div class="w4"><div class="w4-bag"><span class="w4-etiket">Web Tasarım:</span> <a class="w4-ad" href="https://www.web4medya.com/" target="_blank" rel="noopener"><span class="w4-d">Web<b>4</b>Medya</span></a></div></div>
+  <div class="w4">{_w4_ic('', False)}</div>
  </div>
 </footer>
 <div class="dock" aria-label="Hızlı iletişim">
